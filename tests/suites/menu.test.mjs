@@ -18,6 +18,19 @@ const cards = (page) =>
 const pressed = (page) => page.$$eval('[data-category][aria-pressed="true"]', (b) => b.map((x) => x.dataset.category));
 const status = (page) => page.$eval("[data-menu-status]", (e) => e.textContent.trim());
 
+/**
+ * Click a category chip once any smooth scroll from the previous filter has
+ * settled (clicking mid-scroll can land on the wrong, still-moving chip).
+ */
+async function clickFilter(page, id) {
+  await page.waitForFunction(
+    () => new Promise((resolve) => { const y = window.scrollY; setTimeout(() => resolve(window.scrollY === y), 120); }),
+    { polling: 50, timeout: 5000 }
+  );
+  await page.click(`[data-category="${id}"]`);
+  await page.waitForFunction((cat) => document.querySelector(`[data-category="${cat}"]`)?.getAttribute("aria-pressed") === "true", { timeout: 5000 }, id).catch(() => {});
+}
+
 /** Replace the search text the way a user would (clear, then type). */
 async function search(page, text) {
   await page.$eval("#menuSearch", (i) => {
@@ -49,16 +62,14 @@ export default async function run({ check, openPage, url, shot, baseUrl, subfold
 
     // Category filtering
     for (const cat of data.MENU_CATEGORIES) {
-      await page.click(`[data-category="${cat.id}"]`);
-      await wait(80);
+      await clickFilter(page, cat.id);
       c = await cards(page);
       const expected = data.MENU_ITEMS.filter((i) => i.category === cat.id).length;
       const p = await pressed(page);
       check(`filter ${cat.label}`, c.length === expected && c.every((x) => x.cat === cat.label) && p.length === 1 && p[0] === cat.id,
         `${c.length}/${expected} cards, pressed=${p}, url=${new URL(page.url()).search}`);
     }
-    await page.click('[data-category="all"]');
-    await wait(80);
+    await clickFilter(page, "all");
     check("filter All restores", (await cards(page)).length === total);
 
     // Live search

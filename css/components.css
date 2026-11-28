@@ -437,6 +437,13 @@
   gap: var(--space-4);
 }
 
+/* Fallback links (shown only if café details can't be filled in) */
+.footer-contact address a,
+.footer-hours a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .footer-hours dt {
   color: var(--color-cream);
   font-size: var(--text-sm);

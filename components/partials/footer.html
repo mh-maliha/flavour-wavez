@@ -1,8 +1,8 @@
 <!--
   Site footer partial.
   Paths are written relative to the SITE ROOT (no leading slash).
-  Address, phone, email and hours are filled from js/data/cafe-info.js
-  (the static values below are a no-JavaScript fallback and should match it).
+  Address, phone, email and hours are filled from js/data/cafe-info.js.
+  The fallback content links to the Contact page instead of repeating details.
 -->
 <footer class="site-footer">
   <div class="container">
@@ -30,21 +30,16 @@
       <div>
         <h2 class="footer-heading">Visit</h2>
         <div class="footer-contact">
-          <address data-cafe="address">
-            00 Placeholder Street<br>
-            Your City, AB1 2CD
-          </address>
-          <a href="tel:+000000000000" data-cafe="phone">+00&nbsp;000&nbsp;000&nbsp;0000</a>
-          <a href="mailto:hello@example.com" data-cafe="email">hello@example.com</a>
+          <address data-cafe="address">Address on our <a href="pages/contact.html#location">Contact page</a></address>
+          <a href="pages/contact.html" data-cafe="phone">Phone number on our Contact page</a>
+          <a href="pages/contact.html" data-cafe="email">Email address on our Contact page</a>
         </div>
       </div>
 
       <div>
         <h2 class="footer-heading">Hours</h2>
         <dl class="footer-hours" data-opening-hours="grouped">
-          <div><dt>Mon – Fri</dt><dd>7:30 – 18:00</dd></div>
-          <div><dt>Saturday</dt><dd>8:00 – 19:00</dd></div>
-          <div><dt>Sunday</dt><dd>9:00 – 17:00</dd></div>
+          <div><dt>Opening hours</dt><dd><a href="pages/contact.html#hours">See Contact page</a></dd></div>
         </dl>
       </div>
 

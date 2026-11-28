@@ -5,6 +5,8 @@
  *   data-cafe="address"         → address lines
  *   data-cafe="phone"           → phone number (sets tel: href on <a>)
  *   data-cafe="email"           → email address (sets mailto: href on <a>)
+ *   data-cafe="open-days"       → "Open 7 days" / "Open 5 days a week", derived from the hours
+ *   data-cafe="today-hours"     → "Today 8:00 – 19:00" / "Closed today" (visitor's local day)
  *   data-cafe-placeholder       → hidden once CAFE_INFO.isPlaceholder is false
  *   data-opening-hours          → <dl> filled with hours
  *        ="grouped"             → consecutive days with equal hours merged ("Mon – Fri")
@@ -29,6 +31,25 @@ function dateForWeekday(weekday) {
 
 function shortDay(weekday) {
   return dateForWeekday(weekday).toLocaleDateString("en-GB", { weekday: "short" });
+}
+
+/** Number of weekdays with configured opening hours (0–7). */
+export function openDaysCount(hours = CAFE_INFO.openingHours) {
+  return WEEK.filter((weekday) => Boolean(hours[weekday])).length;
+}
+
+/** Opening-days claim derived from the hours — never stated more strongly than the data. */
+export function openDaysLabel(hours = CAFE_INFO.openingHours) {
+  const days = openDaysCount(hours);
+  if (days === 7) return "Open 7 days";
+  if (days === 0) return "Opening hours coming soon";
+  return `Open ${days} day${days === 1 ? "" : "s"} a week`;
+}
+
+/** Today's hours for the given date (visitor's local day). */
+export function todayHoursLabel(hours = CAFE_INFO.openingHours, date = new Date()) {
+  const today = hours[date.getDay()];
+  return today ? `Today ${hoursLabel(today)}` : "Closed today";
 }
 
 /** One row per day, Monday first: [{ weekday, label, value }]. */
@@ -92,6 +113,12 @@ export function fillCafeDetails(root = document) {
   root.querySelectorAll('[data-cafe="email"]').forEach((el) => {
     el.textContent = CAFE_INFO.email;
     if (el.tagName === "A") el.href = `mailto:${CAFE_INFO.email}`;
+  });
+  root.querySelectorAll('[data-cafe="open-days"]').forEach((el) => {
+    el.textContent = openDaysLabel();
+  });
+  root.querySelectorAll('[data-cafe="today-hours"]').forEach((el) => {
+    el.textContent = todayHoursLabel();
   });
   root.querySelectorAll("[data-cafe-placeholder]").forEach((el) => {
     el.hidden = !CAFE_INFO.isPlaceholder;

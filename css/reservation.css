@@ -316,6 +316,14 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* No-JavaScript fallback link to the Contact page */
+.res-hours a {
+  color: var(--color-olive-dark);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* Responsive -------------------------------------------------------------- */
 
 @media (max-width: 1024px) {

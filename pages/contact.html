@@ -125,7 +125,9 @@
           <div class="hours-card" id="hours">
             <h3 class="hours-card-title">Opening hours</h3>
             <dl class="hours-list" data-opening-hours="daily" data-highlight-today>
-              <!-- Rendered from js/data/cafe-info.js -->
+              <!-- No-JavaScript fallback: the canonical static copy of the hours.
+                   Must match js/data/cafe-info.js (checked by tests/suites/fallbacks.test.mjs).
+                   Replaced by a daily list from cafe-info.js when JavaScript runs. -->
               <div><dt>Monday – Friday</dt><dd>7:30 – 18:00</dd></div>
               <div><dt>Saturday</dt><dd>8:00 – 19:00</dd></div>
               <div><dt>Sunday</dt><dd>9:00 – 17:00</dd></div>

@@ -64,7 +64,8 @@
         </div>
 
         <ul class="hero-highlights">
-          <li><strong>Open 7 days</strong><span>Breakfast to late afternoon</span></li>
+          <!-- Derived from js/data/cafe-info.js; the no-JS fallback makes no opening-days claim. -->
+          <li data-hero-hours><strong data-cafe="open-days">Opening hours</strong><span data-cafe="today-hours"><a href="pages/contact.html#hours">See when we’re open</a></span></li>
           <li><strong>Baked in-house</strong><span>Fresh every morning</span></li>
           <li><strong>Specialty coffee</strong><span>Small-batch roasts</span></li>
         </ul>

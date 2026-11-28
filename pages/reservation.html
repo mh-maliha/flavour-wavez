@@ -241,12 +241,13 @@
             <h3 class="res-contact-title">Contact the café</h3>
             <p class="res-contact-notice" data-cafe-placeholder><span class="badge">Placeholder details</span></p>
             <ul class="res-contact-list" role="list">
-              <li><a href="tel:+000000000000" data-cafe="phone">+00&nbsp;000&nbsp;000&nbsp;0000</a></li>
-              <li><a href="mailto:hello@example.com" data-cafe="email">hello@example.com</a></li>
+              <li><a href="contact.html" data-cafe="phone">Phone number on our Contact page</a></li>
+              <li><a href="contact.html" data-cafe="email">Email address on our Contact page</a></li>
             </ul>
             <h3 class="res-contact-title">Opening hours</h3>
+            <!-- Filled from js/data/cafe-info.js; fallbacks link to the Contact page instead of repeating details. -->
             <dl class="res-hours" data-opening-hours="daily">
-              <!-- Rendered from js/data/cafe-info.js -->
+              <div><dt>Opening hours</dt><dd><a href="contact.html#hours">See Contact page</a></dd></div>
             </dl>
           </div>
         </aside>

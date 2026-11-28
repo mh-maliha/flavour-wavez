@@ -40,6 +40,7 @@ Run these from the project root.
 | `npm run test:gallery` | Gallery suite plus gallery layout suite |
 | `npm run test:reservation` | Reservation page suite |
 | `npm run test:contact` | Contact page suite |
+| `npm run test:fallbacks` | Café-details fallbacks and single-source checks |
 | `npm run serve` | Local dev server on http://127.0.0.1:5500 (`npm run serve -- 8080` for another port) |
 
 You can name suites directly as well:
@@ -74,6 +75,7 @@ they need the built-in server.
 | `about` | Required headings and hierarchy, draft-story label, images (alt text, no repeats, not reused from other pages), text contrast, CTA links, layout at 6 widths, subfolder hosting |
 | `gallery` | Filters, lazy loading, lightbox (keyboard, arrows, wrap-around, focus trap, focus return, scroll lock, backdrop and Close button, touch swipe), failed-image fallbacks, deep links, CTA navigation, layout at 6 widths, subfolder hosting |
 | `gallery-layout` | Grid has no holes and no cell beyond 2:1 for every width × filter, and re-packs when the viewport crosses a breakpoint |
+| `fallbacks` | The Contact page's static (no-JavaScript) café details match `js/data/cafe-info.js` exactly, with simulated config changes proving drift is caught; no other page or the footer partial hard-codes café details; homepage, Reservation and footer fallbacks link to the Contact page; JavaScript-disabled layouts at 6 widths |
 | `contact` | Café details and opening hours rendered from `js/data/cafe-info.js` (page and footer), placeholder labelling, today's-hours highlight, map and directions placeholders, required/email/length validation, error summary, demonstration submission (busy state, duplicate-submit prevention, no network requests or form data sent, nothing in storage or cookies, exact summary, input shown as text), edit and new message, keyboard use, contrast, layout at 6 widths, subfolder hosting |
 | `reservation` | Labels and input types, every validation rule (required fields, email, phone, past/far-future dates, opening hours, guest range, notes length), error summary and live re-validation, demonstration submission (busy state, duplicate-submit prevention, no network requests, nothing in browser storage, exact summary, input shown as text), edit/new request, keyboard use and focus rings, contrast, layout at 6 widths, subfolder hosting |
 
@@ -111,6 +113,7 @@ tests/
     gallery-layout.test.mjs
     reservation.test.mjs
     contact.test.mjs
+    fallbacks.test.mjs
   output/                  screenshots (git-ignored)
 ```
 
@@ -148,3 +151,17 @@ The `tests/` folder, `package.json`, `package-lock.json`,
 `.htmlvalidate.mjs` and `node_modules/` are development-only. When Firebase
 Hosting is configured, add them to the `ignore` list in `firebase.json` so
 they aren't published.
+
+## Café details: single source of truth
+
+All café contact details and opening hours live in `js/data/cafe-info.js`.
+Pages fill elements marked with `data-cafe` / `data-opening-hours` from it
+(`js/components/cafe-details.js`).
+
+- **Contact page** keeps a static copy as the canonical no-JavaScript
+  fallback. If you change `cafe-info.js`, update the static values in
+  `pages/contact.html` too; `npm run test:fallbacks` fails until they match.
+- **Everywhere else** (homepage, Reservation page, footer) the no-JavaScript
+  fallback links to the Contact page instead of repeating details. The
+  `fallbacks` suite fails if café details are hard-coded there.
+

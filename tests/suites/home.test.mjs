@@ -131,6 +131,38 @@ export default async function run({ check, openPage, url, shot, baseUrl, subfold
     check("no-JS fallback links to the Contact page instead of repeating details", fallbackOk && reachable.every(Boolean), JSON.stringify(fallback));
   }
 
+  /* ---------- Hero opening-days highlight (derived from cafe-info.js) ---------- */
+  {
+    const { CAFE_INFO } = await importProjectModule("js/data/cafe-info.js");
+    const { openDaysLabel, todayHoursLabel, openDaysCount } = await importProjectModule("js/components/cafe-details.js");
+
+    // Unit checks: the claim is never stronger than the configured hours.
+    const week = (open) => Object.fromEntries([0, 1, 2, 3, 4, 5, 6].map((d) => [d, open.includes(d) ? { open: "09:00", close: "17:00" } : null]));
+    check("openDaysLabel: 7 configured days → 'Open 7 days'", openDaysLabel(week([0, 1, 2, 3, 4, 5, 6])) === "Open 7 days");
+    check("openDaysLabel: 6 days → 'Open 6 days a week'", openDaysLabel(week([1, 2, 3, 4, 5, 6])) === "Open 6 days a week");
+    check("openDaysLabel: 1 day → 'Open 1 day a week'", openDaysLabel(week([6])) === "Open 1 day a week");
+    check("openDaysLabel: no hours → neutral 'Opening hours coming soon'", openDaysLabel(week([])) === "Opening hours coming soon");
+    check("todayHoursLabel: open day and closed day",
+      todayHoursLabel(week([6]), new Date(2026, 10, 28)) === "Today 9:00 – 17:00" && todayHoursLabel(week([6]), new Date(2026, 10, 29)) === "Closed today");
+
+    const { page, errors } = await openPage(HOME);
+    const hero = await page.evaluate(() => ({
+      claim: document.querySelector('[data-cafe="open-days"]').textContent,
+      today: document.querySelector('[data-cafe="today-hours"]').textContent,
+    }));
+    const configuredDays = Object.values(CAFE_INFO.openingHours).filter(Boolean).length;
+    const expectedToday = await page.evaluate(() => new Date().getDay()).then((d) => {
+      const h = CAFE_INFO.openingHours[d];
+      return h ? `Today ${h.open.replace(/^0/, "")} – ${h.close.replace(/^0/, "")}` : "Closed today";
+    });
+    check("hero claim matches the number of configured opening days",
+      openDaysCount() === configuredDays && hero.claim === (configuredDays === 7 ? "Open 7 days" : openDaysLabel()), `${hero.claim} (${configuredDays} days configured)`);
+    check("hero shows today's hours from cafe-info.js", hero.today === expectedToday, hero.today);
+    check("index.html does not hard-code an opening-days claim", !/Open \d+ days|Breakfast to late afternoon/.test(readProjectFile("index.html")));
+    check("hero: no console/network errors", errors.length === 0, errors.join(" | "));
+    await page.close();
+  }
+
   /* ---------- Internal links ---------- */
   {
     const { page } = await openPage(HOME);

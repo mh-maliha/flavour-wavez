@@ -74,6 +74,11 @@
   color: var(--color-charcoal);
 }
 
+.hero-highlights a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .hero-highlights span {
   font-size: var(--text-xs);
   color: var(--color-text-muted);

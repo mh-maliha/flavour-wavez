@@ -14,7 +14,8 @@
     "test:about": "node tests/run.mjs about",
     "test:gallery": "node tests/run.mjs gallery gallery-layout",
     "test:reservation": "node tests/run.mjs reservation",
-    "test:contact": "node tests/run.mjs contact"
+    "test:contact": "node tests/run.mjs contact",
+    "test:fallbacks": "node tests/run.mjs fallbacks"
   },
   "engines": {
     "node": ">=18"
