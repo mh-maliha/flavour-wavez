@@ -32,6 +32,26 @@ export function escapeHTML(value) {
     .replace(/'/g, "&#39;");
 }
 
+/**
+ * Build src/srcset/sizes attributes (as an HTML attribute string) for an image.
+ * Unsplash URLs get resized variants; any other URL (e.g. Firebase Storage
+ * later) is used as-is. Pass `height` to crop to a fixed aspect ratio.
+ */
+export function responsiveImageAttributes(url, { width, height, sizes, widths = [400, 600, 800] }) {
+  if (!url.startsWith("https://images.unsplash.com/")) {
+    return `src="${escapeHTML(url)}"`;
+  }
+  const at = (w) =>
+    height
+      ? `${url}?auto=format&fit=crop&w=${w}&h=${Math.round((w * height) / width)}&q=75`
+      : `${url}?auto=format&w=${w}&q=75`;
+  return [
+    `src="${escapeHTML(at(width))}"`,
+    `srcset="${widths.map((w) => `${escapeHTML(at(w))} ${w}w`).join(", ")}"`,
+    `sizes="${escapeHTML(sizes)}"`,
+  ].join(" ");
+}
+
 /** Normalise a pathname so "/" and "/index.html" compare as equal. */
 export function normalisePath(pathname) {
   return pathname.replace(/\/index\.html$/, "/");

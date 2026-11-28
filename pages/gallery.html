@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gallery | Flavour Wavez</title>
+  <meta name="description" content="A look inside Flavour Wavez: coffee and drinks, food and desserts, café interiors and everyday moments.">
+  <meta name="theme-color" content="#F6F2E9">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Gallery | Flavour Wavez">
+  <meta property="og:description" content="A little taste of the good life.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=1200&h=630&q=75">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/gallery.css">
+
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/gallery.js"></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Announcement bar + navigation: components/partials/navbar.html -->
+  <div id="navbar-container"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================================================
+         Gallery hero (compact)
+         ============================================================ -->
+    <section class="gallery-hero" aria-labelledby="gallery-title">
+      <div class="container gallery-hero-inner">
+        <p class="eyebrow">Our gallery</p>
+        <h1 id="gallery-title" class="gallery-hero-title">A little taste of the <em>good life.</em></h1>
+        <p class="gallery-hero-lead">
+          Wander through our coffee, plates, corners and everyday moments.
+          Pull up a chair and take a look around.
+        </p>
+        <p class="gallery-hero-notice">
+          <span class="badge">Sample photography</span>
+          Placeholder images, to be replaced with the café’s own photos.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Filters + editorial grid
+         ============================================================ -->
+    <section class="gallery-browser" id="gallery" aria-labelledby="gallery-grid-title">
+      <div class="container">
+        <h2 id="gallery-grid-title" class="visually-hidden">Photos</h2>
+
+        <div class="gallery-filters" role="group" aria-label="Filter photos by category" data-gallery-filters>
+          <!-- Category buttons rendered by js/pages/gallery.js -->
+        </div>
+
+        <p class="gallery-status" role="status" aria-live="polite" data-gallery-status></p>
+
+        <ul class="gallery-grid" role="list" data-gallery-grid>
+          <!-- Photos rendered by js/pages/gallery.js -->
+        </ul>
+
+        <noscript>
+          <p class="gallery-noscript">Our gallery needs JavaScript to display. Please enable it to browse the photos.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Closing CTA
+         ============================================================ -->
+    <section class="gallery-cta" aria-labelledby="gallery-cta-title">
+      <div class="container">
+        <div class="gallery-cta-card">
+          <div>
+            <h2 id="gallery-cta-title" class="gallery-cta-title">Your next favourite moment <em>is waiting.</em></h2>
+            <p>See what’s brewing and baking today, or find out how Flavour Wavez came to be.</p>
+          </div>
+          <div class="gallery-cta-actions">
+            <a href="menu.html" class="btn btn-primary">Explore Our Menu</a>
+            <a href="about.html" class="btn btn-outline">Our Story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: components/partials/footer.html -->
+  <div id="footer-container"></div>
+
+  <!-- ============================================================
+       Lightbox (modal dialog, controlled by js/pages/gallery.js)
+       ============================================================ -->
+  <dialog class="lightbox" aria-labelledby="lightboxTitle" data-lightbox>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <p class="lightbox-counter" data-lightbox-counter>Photo</p>
+        <button type="button" class="lightbox-btn lightbox-close" data-lightbox-close aria-label="Close photo viewer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <button type="button" class="lightbox-btn lightbox-nav lightbox-prev" data-lightbox-prev aria-label="Previous photo">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+
+      <figure class="lightbox-figure">
+        <div class="lightbox-frame" data-lightbox-frame></div>
+        <figcaption class="lightbox-caption">
+          <h2 id="lightboxTitle" class="lightbox-title" data-lightbox-title>Photo</h2>
+          <p class="lightbox-category" data-lightbox-category></p>
+        </figcaption>
+      </figure>
+
+      <button type="button" class="lightbox-btn lightbox-nav lightbox-next" data-lightbox-next aria-label="Next photo">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+  </dialog>
+
+</body>
+</html>

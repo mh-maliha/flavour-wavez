@@ -6,7 +6,7 @@
  * views can be shared and survive a reload.
  */
 import { getMenuItems, getMenuCategories, getSignatureItemId } from "../services/menu-service.js";
-import { escapeHTML } from "../utils/helpers.js";
+import { escapeHTML, responsiveImageAttributes } from "../utils/helpers.js";
 
 const ALL = "all";
 
@@ -78,19 +78,6 @@ function highlight(text, terms) {
     .join("");
 }
 
-/** Responsive image attributes; adds sizing params for Unsplash URLs only. */
-function imageAttributes(url, { width, height, sizes }) {
-  if (!url.startsWith("https://images.unsplash.com/")) {
-    return `src="${escapeHTML(url)}"`;
-  }
-  const at = (w) => `${url}?auto=format&fit=crop&w=${w}&h=${Math.round((w * height) / width)}&q=75`;
-  return [
-    `src="${escapeHTML(at(width))}"`,
-    `srcset="${[400, 600, 800].map((w) => `${escapeHTML(at(w))} ${w}w`).join(", ")}"`,
-    `sizes="${sizes}"`,
-  ].join(" ");
-}
-
 function categoryLabel(id) {
   return state.categories.find((c) => c.id === id)?.label ?? id;
 }
@@ -119,7 +106,7 @@ function cardHTML(item, terms) {
 
   const headingId = `item-${escapeHTML(item.id)}`;
   const image = item.image
-    ? `<img ${imageAttributes(item.image, {
+    ? `<img ${responsiveImageAttributes(item.image, {
         width: 600,
         height: 450,
         sizes: "(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 360px",
@@ -251,7 +238,7 @@ function renderSignature(item) {
   if (!item || !dom.signature) return;
 
   const image = item.image
-    ? `<img ${imageAttributes(item.image, { width: 800, height: 600, sizes: "(max-width: 860px) 90vw, 45vw" })}
+    ? `<img ${responsiveImageAttributes(item.image, { width: 800, height: 600, sizes: "(max-width: 860px) 90vw, 45vw" })}
          width="800" height="600" loading="lazy" decoding="async" alt="${escapeHTML(item.imageAlt || item.name)}">`
     : "";
   const status = item.available ? "" : '<span class="signature-status">Currently unavailable</span>';

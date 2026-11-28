@@ -6,6 +6,7 @@
    4. Badge
    5. Menu card
    6. Footer
+   7. Filter chip
    ========================================================================== */
 
 /* 1. Partial slots ---------------------------------------------------------
@@ -475,4 +476,56 @@
   .footer-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* 7. Filter chip ----------------------------------------------------------
+   Toggle buttons used by the menu and gallery filters (aria-pressed). */
+
+.filter-chip {
+  position: relative; /* contains the visually-hidden count text inside the scroll row */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 42px;
+  padding: 0.5rem 0.9rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-charcoal);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.filter-chip:hover {
+  border-color: var(--color-olive);
+}
+
+.filter-count {
+  min-width: 1.5rem;
+  padding: 0 0.4rem;
+  background: var(--color-olive-tint);
+  border-radius: var(--radius-full);
+  color: var(--color-olive-dark);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.filter-chip.is-empty .filter-count {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--color-olive);
+  border-color: var(--color-olive);
+  color: var(--color-white);
+}
+
+.filter-chip[aria-pressed="true"] .filter-count {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
 }
