@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Reserve a Table | Flavour Wavez</title>
+  <meta name="description" content="Send Flavour Wavez a table reservation request. Choose your date, time, party size and seating preference.">
+  <meta name="theme-color" content="#F6F2E9">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reserve a Table | Flavour Wavez">
+  <meta property="og:description" content="A table is waiting for you.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=1200&h=630&q=75">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/reservation.css">
+
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/reservation.js"></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Announcement bar + navigation: components/partials/navbar.html -->
+  <div id="navbar-container"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================================================
+         Hero
+         ============================================================ -->
+    <section class="res-hero" aria-labelledby="res-title">
+      <div class="container res-hero-grid">
+        <div class="res-hero-content">
+          <p class="eyebrow">Make it a moment</p>
+          <h1 id="res-title" class="res-hero-title">A table is <em>waiting for you.</em></h1>
+          <p class="res-hero-lead">
+            Planning a catch-up, a celebration or a quiet coffee for one? Tell us
+            when you’d like to visit and we’ll do our best to have a table ready.
+            Send a request below and our team will get back to you to confirm.
+          </p>
+          <a href="#reservation-form" class="btn btn-primary">Start your request</a>
+        </div>
+        <div class="res-hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=900&h=1050&q=75"
+            srcset="
+              https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=600&h=700&q=75 600w,
+              https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?auto=format&fit=crop&w=900&h=1050&q=75 900w"
+            sizes="(max-width: 860px) 90vw, 42vw"
+            width="900"
+            height="1050"
+            fetchpriority="high"
+            alt="Tables laid with white cloths and coffee cups in a dining room filled with leafy plants and warm string lights."
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Reservation form + supporting information
+         ============================================================ -->
+    <section class="res-booking" aria-labelledby="form-title">
+      <div class="container res-booking-grid">
+
+        <div class="res-form-card" id="reservation-form">
+
+          <!-- Form view -->
+          <div data-form-view>
+            <h2 id="form-title" class="res-card-title">Request a table</h2>
+            <p class="res-demo-notice">
+              <span class="badge">Demonstration</span>
+              Online booking isn’t connected yet. Submitting prepares your request so you can review it; nothing is sent or booked.
+            </p>
+            <p class="res-required-note">Fields marked <span class="form-required" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+            <div class="form-error-summary" tabindex="-1" role="alert" aria-labelledby="error-summary-title" data-error-summary hidden>
+              <h3 id="error-summary-title" data-error-summary-title>Please check the highlighted fields</h3>
+              <ul data-error-summary-list></ul>
+            </div>
+
+            <form class="res-form" novalidate data-reservation-form aria-labelledby="form-title">
+
+              <fieldset class="form-fieldset res-section">
+                <legend class="form-legend">Visit details</legend>
+                <div class="form-grid">
+
+                  <div class="form-field">
+                    <label class="form-label" for="res-date">Date<span class="form-required" aria-hidden="true">*</span></label>
+                    <input class="form-control" type="date" id="res-date" name="date" required aria-describedby="res-date-hint res-date-error">
+                    <p class="form-hint" id="res-date-hint" data-date-hint>Today or up to 60 days ahead.</p>
+                    <p class="form-error" id="res-date-error" data-error-for="date" hidden></p>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="res-time">Preferred time<span class="form-required" aria-hidden="true">*</span></label>
+                    <input class="form-control" type="time" id="res-time" name="time" step="900" required aria-describedby="res-time-hint res-time-error">
+                    <p class="form-hint" id="res-time-hint" data-time-hint>Choose a date to see that day’s hours.</p>
+                    <p class="form-error" id="res-time-error" data-error-for="time" hidden></p>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="res-guests">Number of guests<span class="form-required" aria-hidden="true">*</span></label>
+                    <input class="form-control" type="number" id="res-guests" name="guests" inputmode="numeric" min="1" max="12" step="1" placeholder="e.g. 2" required aria-describedby="res-guests-hint res-guests-error">
+                    <p class="form-hint" id="res-guests-hint" data-guests-hint>1 to 12 guests. For larger groups, please contact us.</p>
+                    <p class="form-error" id="res-guests-error" data-error-for="guests" hidden></p>
+                  </div>
+
+                  <fieldset class="form-fieldset form-field form-field--full" aria-describedby="seating-error">
+                    <legend class="form-label">Seating preference<span class="form-required" aria-hidden="true">*</span></legend>
+                    <div class="choice-group" data-choice-group="seating">
+                      <label class="choice"><input type="radio" name="seating" value="indoor" required><span>Indoor</span></label>
+                      <label class="choice"><input type="radio" name="seating" value="outdoor"><span>Outdoor</span></label>
+                      <label class="choice"><input type="radio" name="seating" value="no-preference" checked><span>No preference</span></label>
+                    </div>
+                    <p class="form-error" id="seating-error" data-error-for="seating" hidden></p>
+                  </fieldset>
+
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset res-section">
+                <legend class="form-legend">Contact details</legend>
+                <div class="form-grid">
+
+                  <div class="form-field form-field--full">
+                    <label class="form-label" for="res-name">Full name<span class="form-required" aria-hidden="true">*</span></label>
+                    <input class="form-control" type="text" id="res-name" name="name" autocomplete="name" maxlength="80" placeholder="Your full name" required aria-describedby="res-name-error">
+                    <p class="form-error" id="res-name-error" data-error-for="name" hidden></p>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="res-email">Email address<span class="form-required" aria-hidden="true">*</span></label>
+                    <input class="form-control" type="email" id="res-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="name@example.com" required aria-describedby="res-email-error">
+                    <p class="form-error" id="res-email-error" data-error-for="email" hidden></p>
+                  </div>
+
+                  <div class="form-field">
+                    <label class="form-label" for="res-phone">Phone number<span class="form-required" aria-hidden="true">*</span></label>
+                    <input class="form-control" type="tel" id="res-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="e.g. +880 1712 345678" required aria-describedby="res-phone-hint res-phone-error">
+                    <p class="form-hint" id="res-phone-hint">So we can reach you about your request.</p>
+                    <p class="form-error" id="res-phone-error" data-error-for="phone" hidden></p>
+                  </div>
+
+                </div>
+              </fieldset>
+
+              <fieldset class="form-fieldset res-section">
+                <legend class="form-legend">Anything else?</legend>
+                <div class="form-field">
+                  <label class="form-label" for="res-notes">Special requests or notes <span class="form-optional">(optional)</span></label>
+                  <textarea class="form-control" id="res-notes" name="notes" rows="4" maxlength="500" placeholder="Celebrating something? Need a high chair or step-free access? Let us know." aria-describedby="res-notes-hint res-notes-error"></textarea>
+                  <div class="res-notes-meta">
+                    <p class="form-hint" id="res-notes-hint">Up to 500 characters. We’ll do our best, but requests can’t be guaranteed.</p>
+                    <span class="res-notes-count" aria-hidden="true" data-notes-count>0 / 500</span>
+                  </div>
+                  <p class="form-error" id="res-notes-error" data-error-for="notes" hidden></p>
+                </div>
+              </fieldset>
+
+              <div class="res-submit">
+                <button type="submit" class="btn btn-primary res-submit-btn" data-submit disabled>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span data-submit-label>Submit Reservation Request</span>
+                </button>
+                <p class="form-hint">This sends a request, not a confirmed booking.</p>
+              </div>
+
+              <p class="visually-hidden" role="status" aria-live="polite" data-form-status></p>
+              <p class="form-error res-form-failure" role="alert" data-form-failure hidden></p>
+            </form>
+
+            <noscript>
+              <p class="res-noscript">The reservation form needs JavaScript. Please enable it, or contact us directly using the details on this page.</p>
+            </noscript>
+          </div>
+
+          <!-- Success view (demonstration) -->
+          <div class="res-success" tabindex="-1" aria-labelledby="success-title" aria-describedby="success-message" data-success-view hidden>
+            <span class="res-success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <p class="eyebrow"><span class="badge">Demonstration</span></p>
+            <h2 id="success-title" class="res-card-title">Request prepared</h2>
+            <p class="res-success-message" id="success-message">Your reservation request has been prepared. This is a demonstration; no booking has been sent or confirmed yet.</p>
+
+            <h3 class="res-summary-title">Your request</h3>
+            <dl class="res-summary" data-summary></dl>
+
+            <p class="res-success-next">
+              Once online booking is connected, the café will review requests like this one and reply to confirm.
+              Until then, please contact the café directly to book.
+            </p>
+
+            <div class="res-success-actions">
+              <button type="button" class="btn btn-primary" data-action="edit">Edit details</button>
+              <button type="button" class="btn btn-outline" data-action="new">Start a new request</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Supporting information -->
+        <aside class="res-aside" aria-labelledby="aside-title">
+          <h2 id="aside-title" class="res-aside-title">Good to know</h2>
+          <ul class="res-notes-list" role="list">
+            <li>
+              <h3>Requests, not confirmations</h3>
+              <p>Every reservation request is subject to confirmation. Your table is only booked once our team has confirmed it with you.</p>
+            </li>
+            <li>
+              <h3>Need to change something urgently?</h3>
+              <p>For same-day or urgent changes, please contact the café directly rather than sending a new request.</p>
+            </li>
+            <li>
+              <h3>Special requests</h3>
+              <p>We’ll always try to accommodate notes such as seating, celebrations or accessibility needs, but they can’t be guaranteed.</p>
+            </li>
+            <li>
+              <h3>Larger groups</h3>
+              <p data-large-group-note>For more than 12 guests, please get in touch so we can plan together.</p>
+            </li>
+          </ul>
+
+          <div class="res-contact-card">
+            <h3 class="res-contact-title">Contact the café</h3>
+            <p class="res-contact-notice"><span class="badge">Placeholder details</span></p>
+            <ul class="res-contact-list" role="list">
+              <li><a href="tel:+000000000000">+00&nbsp;000&nbsp;000&nbsp;0000</a></li>
+              <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+            </ul>
+            <h3 class="res-contact-title">Opening hours</h3>
+            <dl class="res-hours" data-hours>
+              <!-- Rendered from js/data/reservation-settings.js -->
+            </dl>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: components/partials/footer.html -->
+  <div id="footer-container"></div>
+
+</body>
+</html>

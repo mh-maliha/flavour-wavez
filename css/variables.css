@@ -25,6 +25,11 @@
   --color-text-on-dark: var(--color-cream);
   --color-text-on-dark-muted: #C9C4B4;
 
+  /* Form feedback */
+  --color-input-border: #858170;    /* 3.9:1 on white (non-text contrast ≥ 3:1) */
+  --color-error: #A33A2B;           /* 6.6:1 on white, 5.8:1 on its tint */
+  --color-error-tint: #FBEDEA;
+
   /* Typography */
   --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

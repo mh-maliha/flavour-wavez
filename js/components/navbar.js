@@ -10,11 +10,14 @@ export async function loadNavbar() {
   initMobileMenu(container);
 }
 
-/** Add aria-current="page" to the link matching the current URL. */
+/**
+ * Add aria-current="page" to navigation links matching the current URL,
+ * including the "Reserve a Table" call-to-action buttons on the reservation page.
+ */
 function markActiveLink(root) {
   const current = normalisePath(window.location.pathname);
 
-  root.querySelectorAll(".nav-links a:not(.btn)").forEach((link) => {
+  root.querySelectorAll(".nav-links a, .nav-cta").forEach((link) => {
     if (normalisePath(new URL(link.href).pathname) === current) {
       link.setAttribute("aria-current", "page");
     }

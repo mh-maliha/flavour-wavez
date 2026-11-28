@@ -12,7 +12,8 @@
     "test:home": "node tests/run.mjs home",
     "test:menu": "node tests/run.mjs menu",
     "test:about": "node tests/run.mjs about",
-    "test:gallery": "node tests/run.mjs gallery gallery-layout"
+    "test:gallery": "node tests/run.mjs gallery gallery-layout",
+    "test:reservation": "node tests/run.mjs reservation"
   },
   "engines": {
     "node": ">=18"

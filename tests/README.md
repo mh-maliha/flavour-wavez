@@ -38,6 +38,7 @@ Run these from the project root.
 | `npm run test:menu` | Menu page suite |
 | `npm run test:about` | About page suite |
 | `npm run test:gallery` | Gallery suite plus gallery layout suite |
+| `npm run test:reservation` | Reservation page suite |
 | `npm run serve` | Local dev server on http://127.0.0.1:5500 (`npm run serve -- 8080` for another port) |
 
 You can name suites directly as well:
@@ -46,7 +47,7 @@ You can name suites directly as well:
 node tests/run.mjs menu gallery
 ```
 
-A full browser run takes about 3–4 minutes. The runner prints `PASS`/`FAIL`
+A full browser run takes about 4 minutes. The runner prints `PASS`/`FAIL`
 for every check and a summary at the end. It exits with code 1 if anything
 fails (2 for an unknown suite name), so it can be used in CI.
 
@@ -72,6 +73,7 @@ they need the built-in server.
 | `about` | Required headings and hierarchy, draft-story label, images (alt text, no repeats, not reused from other pages), text contrast, CTA links, layout at 6 widths, subfolder hosting |
 | `gallery` | Filters, lazy loading, lightbox (keyboard, arrows, wrap-around, focus trap, focus return, scroll lock, backdrop and Close button, touch swipe), failed-image fallbacks, deep links, CTA navigation, layout at 6 widths, subfolder hosting |
 | `gallery-layout` | Grid has no holes and no cell beyond 2:1 for every width × filter, and re-packs when the viewport crosses a breakpoint |
+| `reservation` | Labels and input types, every validation rule (required fields, email, phone, past/far-future dates, opening hours, guest range, notes length), error summary and live re-validation, demonstration submission (busy state, duplicate-submit prevention, no network requests, nothing in browser storage, exact summary, input shown as text), edit/new request, keyboard use and focus rings, contrast, layout at 6 widths, subfolder hosting |
 
 The 6 widths tested are 360, 390, 768, 1024, 1280 and 1440px.
 
@@ -105,6 +107,7 @@ tests/
     about.test.mjs
     gallery.test.mjs
     gallery-layout.test.mjs
+    reservation.test.mjs
   output/                  screenshots (git-ignored)
 ```
 
