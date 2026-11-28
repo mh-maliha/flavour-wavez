@@ -11,3 +11,5 @@ Thumbs.db
 desktop.ini
 .vscode/*
 !.vscode/extensions.json
+# Test screenshots and artefacts (regenerated on every run)
+tests/output/

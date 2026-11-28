@@ -1,0 +1,24 @@
+{
+  "name": "flavour-wavez",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Flavour Wavez café website (vanilla HTML, CSS and JavaScript).",
+  "scripts": {
+    "serve": "node tests/support/server.mjs",
+    "test": "npm run test:html && npm run test:browser",
+    "test:html": "html-validate index.html pages components/partials",
+    "test:browser": "node tests/run.mjs",
+    "test:home": "node tests/run.mjs home",
+    "test:menu": "node tests/run.mjs menu",
+    "test:about": "node tests/run.mjs about",
+    "test:gallery": "node tests/run.mjs gallery gallery-layout"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "html-validate": "^10.9.0",
+    "puppeteer-core": "^25.19.0"
+  }
+}
