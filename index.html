@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Flavour Wavez | A Little Pause. A Lot of Flavour.</title>
+  <meta name="description" content="Flavour Wavez is a warm neighbourhood café serving thoughtfully made coffee, fresh in-house bakes and all-day brunch. Visit us or reserve a table.">
+  <meta name="theme-color" content="#F6F2E9">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flavour Wavez | A Little Pause. A Lot of Flavour.">
+  <meta property="og:description" content="Thoughtfully made coffee, fresh bakes and a table that’s always ready for you.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&h=630&q=75">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/home.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Announcement bar + navigation: components/partials/navbar.html -->
+  <div id="navbar-container"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================================================
+         1. Hero
+         ============================================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow">Neighbourhood café &amp; bakery</p>
+
+        <h1 id="hero-title" class="hero-title">
+          A little pause.<br>
+          A lot of <em>flavour.</em>
+        </h1>
+
+        <p class="hero-lead">
+          Thoughtfully made coffee, fresh bakes and an unhurried seat by the
+          window. Your everyday escape, just around the corner.
+        </p>
+
+        <div class="hero-actions">
+          <a href="pages/menu.html" class="btn btn-primary">Explore the Menu</a>
+          <a href="pages/reservation.html" class="btn btn-outline">Reserve a Table</a>
+        </div>
+
+        <ul class="hero-highlights">
+          <li><strong>Open 7 days</strong><span>Breakfast to late afternoon</span></li>
+          <li><strong>Baked in-house</strong><span>Fresh every morning</span></li>
+          <li><strong>Specialty coffee</strong><span>Small-batch roasts</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=75"
+          srcset="
+            https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=640&q=75 640w,
+            https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=960&q=75 960w,
+            https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1200&q=75 1200w,
+            https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=75 1600w"
+          sizes="(max-width: 900px) 100vw, 50vw"
+          width="1200"
+          height="800"
+          fetchpriority="high"
+          alt="A sunlit café table by a tall window, set with a French press, cups and a small potted plant, surrounded by greenery."
+        >
+        <div class="hero-card" aria-hidden="true">
+          <span class="hero-card-label">Your daily</span>
+          <span class="hero-card-title">little escape</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         2. Brand introduction
+         ============================================================ -->
+    <section class="intro section" id="welcome" aria-labelledby="intro-title">
+      <div class="container intro-grid">
+
+        <div class="intro-media">
+          <img
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&h=1000&q=75"
+            srcset="
+              https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=480&h=600&q=75 480w,
+              https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&h=1000&q=75 800w"
+            sizes="(max-width: 860px) 90vw, 40vw"
+            width="800"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+            alt="Three cappuccinos with latte art on a wooden table, framed by leafy green houseplants."
+          >
+        </div>
+
+        <div class="intro-content">
+          <p class="eyebrow">Welcome to Flavour Wavez</p>
+          <h2 id="intro-title" class="section-title">
+            More than a café.<br>
+            It’s a <em>feeling.</em>
+          </h2>
+          <p class="section-lead">
+            We believe the best moments are often the simplest: a cup of
+            something good, a bite of something fresh, and a little time
+            to enjoy them.
+          </p>
+          <p>
+            Flavour Wavez began with one idea: to make a place where people
+            slow down. Every coffee is pulled with care, every pastry comes
+            out of our own oven, and every guest is welcomed like a regular.
+          </p>
+          <p class="intro-signature">With warmth, the Flavour Wavez team</p>
+          <a href="pages/about.html" class="text-link">Read our story <span aria-hidden="true">→</span></a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         3. Featured menu
+         ============================================================ -->
+    <section class="featured section" id="featured" aria-labelledby="featured-title">
+      <div class="container">
+
+        <div class="featured-header">
+          <div class="section-header">
+            <p class="eyebrow">From our counter</p>
+            <h2 id="featured-title" class="section-title">Made to be <em>enjoyed.</em></h2>
+            <p class="section-lead">
+              A few guest favourites, made fresh throughout the day.
+            </p>
+          </div>
+          <a href="pages/menu.html" class="btn btn-outline">View Full Menu</a>
+        </div>
+
+        <ul class="featured-grid" role="list">
+          <li>
+            <article class="menu-card">
+              <div class="menu-card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&h=450&q=75"
+                  srcset="
+                    https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&h=300&q=75 400w,
+                    https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&h=450&q=75 600w,
+                    https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=800&h=600&q=75 800w"
+                  sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 280px"
+                  width="600" height="450" loading="lazy" decoding="async"
+                  alt="Steamed milk being poured into a cup of coffee to form latte art."
+                >
+              </div>
+              <div class="menu-card-body">
+                <p class="menu-card-category">Coffee</p>
+                <h3>Velvet Oat Latte</h3>
+                <p class="menu-card-desc">Double espresso with silky steamed oat milk, finished with a slow-poured rosette.</p>
+                <ul class="menu-card-tags">
+                  <li>Hot</li>
+                  <li>Plant-based</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="menu-card">
+              <div class="menu-card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&h=450&q=75"
+                  srcset="
+                    https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&h=300&q=75 400w,
+                    https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&h=450&q=75 600w,
+                    https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&h=600&q=75 800w"
+                  sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 280px"
+                  width="600" height="450" loading="lazy" decoding="async"
+                  alt="A tall glass of iced coffee with milk swirling through it."
+                >
+              </div>
+              <div class="menu-card-body">
+                <p class="menu-card-category">Cold drinks</p>
+                <h3>Choco Cloud Iced Coffee</h3>
+                <p class="menu-card-desc">Chilled espresso swirled with house-made chocolate and cold milk over ice.</p>
+                <ul class="menu-card-tags">
+                  <li>Iced</li>
+                  <li>Signature</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="menu-card">
+              <div class="menu-card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&h=450&q=75"
+                  srcset="
+                    https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=400&h=300&q=75 400w,
+                    https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&h=450&q=75 600w,
+                    https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&h=600&q=75 800w"
+                  sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 280px"
+                  width="600" height="450" loading="lazy" decoding="async"
+                  alt="Two golden croissants on a dark slate being dusted with sugar."
+                >
+              </div>
+              <div class="menu-card-body">
+                <p class="menu-card-category">Bakery</p>
+                <h3>Golden Butter Croissant</h3>
+                <p class="menu-card-desc">Flaky, buttery layers baked fresh in our kitchen every morning.</p>
+                <ul class="menu-card-tags">
+                  <li>Baked daily</li>
+                  <li>Vegetarian</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+
+          <li>
+            <article class="menu-card">
+              <div class="menu-card-media">
+                <img
+                  src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&h=450&q=75"
+                  srcset="
+                    https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=400&h=300&q=75 400w,
+                    https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=600&h=450&q=75 600w,
+                    https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=800&h=600&q=75 800w"
+                  sizes="(max-width: 600px) 90vw, (max-width: 1100px) 45vw, 280px"
+                  width="600" height="450" loading="lazy" decoding="async"
+                  alt="A stack of French toast topped with sliced banana and fresh blueberries."
+                >
+              </div>
+              <div class="menu-card-body">
+                <p class="menu-card-category">Brunch</p>
+                <h3>Berry French Toast</h3>
+                <p class="menu-card-desc">Thick-cut brioche with banana, fresh berries and a drizzle of maple syrup.</p>
+                <ul class="menu-card-tags">
+                  <li>All day</li>
+                  <li>Vegetarian</li>
+                </ul>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         4. Café experience / atmosphere
+         ============================================================ -->
+    <section class="experience section section--dark" id="experience" aria-labelledby="experience-title">
+      <div class="container experience-grid">
+
+        <div class="experience-gallery">
+          <img
+            class="experience-img experience-img--main"
+            src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1000&h=750&q=75"
+            srcset="
+              https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=600&h=450&q=75 600w,
+              https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1000&h=750&q=75 1000w"
+            sizes="(max-width: 960px) 90vw, 50vw"
+            width="1000" height="750" loading="lazy" decoding="async"
+            alt="A bright café counter with an espresso machine, glowing pendant bulbs and wooden shelves against white brick, with a barista at work."
+          >
+          <img
+            class="experience-img experience-img--small"
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&h=600&q=75"
+            srcset="
+              https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=400&h=400&q=75 400w,
+              https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=600&h=600&q=75 600w"
+            sizes="(max-width: 960px) 45vw, 25vw"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="A barista slowly pouring hot water from a gooseneck kettle into a pour-over coffee brewer."
+          >
+          <img
+            class="experience-img experience-img--small"
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&h=600&q=75"
+            srcset="
+              https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&h=400&q=75 400w,
+              https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&h=600&q=75 600w"
+            sizes="(max-width: 960px) 45vw, 25vw"
+            width="600" height="600" loading="lazy" decoding="async"
+            alt="Friends bringing their lattes and an iced coffee together over a wooden table."
+          >
+        </div>
+
+        <div class="experience-content">
+          <p class="eyebrow">The experience</p>
+          <h2 id="experience-title" class="section-title">Designed for <em>slowing down.</em></h2>
+          <p class="section-lead">
+            Natural light, warm wood and the gentle hum of the espresso machine.
+            Stay for one cup or the whole afternoon.
+          </p>
+
+          <ul class="moments">
+            <li>
+              <span class="moments-time">Morning</span>
+              <div>
+                <h3>Quiet rituals</h3>
+                <p>Unhurried pour-overs and warm pastries to start the day well.</p>
+              </div>
+            </li>
+            <li>
+              <span class="moments-time">Midday</span>
+              <div>
+                <h3>Good company</h3>
+                <p>Long tables and all-day brunch, made for catching up.</p>
+              </div>
+            </li>
+            <li>
+              <span class="moments-time">Afternoon</span>
+              <div>
+                <h3>A corner of your own</h3>
+                <p>Comfortable seats and free Wi-Fi for reading, working or simply pausing.</p>
+              </div>
+            </li>
+          </ul>
+
+          <a href="pages/gallery.html" class="text-link">Step inside our gallery <span aria-hidden="true">→</span></a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         5. Why choose us
+         ============================================================ -->
+    <section class="why section" id="why-us" aria-labelledby="why-title">
+      <div class="container">
+
+        <div class="section-header section-header--center">
+          <p class="eyebrow">Why Flavour Wavez</p>
+          <h2 id="why-title" class="section-title">Small details, <em>big difference.</em></h2>
+          <p class="section-lead">
+            Everything we serve and every corner of our space is shaped
+            around one thing: making your pause worth it.
+          </p>
+        </div>
+
+        <ul class="why-grid" role="list">
+          <li class="why-item">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 2.5c-.6.8-.6 1.7 0 2.5M11.5 2.5c-.6.8-.6 1.7 0 2.5"/><path d="M3 22h15"/></svg>
+            </span>
+            <h3>Specialty coffee</h3>
+            <p>Beans from trusted small-batch roasters, dialled in every morning by baristas who care.</p>
+          </li>
+          <li class="why-item">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V9"/><path d="M12 13c-2.5 0-4-1.6-4-4 2.5 0 4 1.6 4 4Zm0 0c2.5 0 4-1.6 4-4-2.5 0-4 1.6-4 4Z"/><path d="M12 18c-2.5 0-4-1.6-4-4 2.5 0 4 1.6 4 4Zm0 0c2.5 0 4-1.6 4-4-2.5 0-4 1.6-4 4Z"/><path d="M12 8c-1.2-.8-1.8-2-1.5-3.5L12 2l1.5 2.5c.3 1.5-.3 2.7-1.5 3.5Z"/></svg>
+            </span>
+            <h3>Baked in-house</h3>
+            <p>Pastries, breads and cakes made from scratch in our own kitchen, fresh each day.</p>
+          </li>
+          <li class="why-item">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 14 10"/><path d="M4 21l1-2"/></svg>
+            </span>
+            <h3>Seasonal ingredients</h3>
+            <p>A menu that follows the seasons, built around local and responsibly sourced produce.</p>
+          </li>
+          <li class="why-item">
+            <span class="why-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>
+            </span>
+            <h3>A warm welcome</h3>
+            <p>Friendly faces, comfortable seating and a space where everyone feels like a regular.</p>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         6. Testimonials — SAMPLE CONTENT (replace before launch)
+         ============================================================ -->
+    <section class="testimonials section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+
+        <div class="section-header section-header--center">
+          <p class="eyebrow">Kind words</p>
+          <h2 id="testimonials-title" class="section-title">Loved by our <em>regulars.</em></h2>
+          <p class="testimonials-notice">
+            <span class="badge">Sample content</span>
+            These reviews are placeholders for design purposes and will be
+            replaced with genuine guest feedback.
+          </p>
+        </div>
+
+        <ul class="testimonial-grid" role="list">
+          <li>
+            <figure class="testimonial">
+              <span class="testimonial-mark" aria-hidden="true">“</span>
+              <blockquote>
+                <p>The kind of café you plan your weekend around. The oat latte is perfect and the croissants are still warm when they reach the table.</p>
+              </blockquote>
+              <figcaption>
+                <span class="testimonial-name">Sample Guest</span>
+                <span class="testimonial-meta">Weekend regular · Sample review</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="testimonial">
+              <span class="testimonial-mark" aria-hidden="true">“</span>
+              <blockquote>
+                <p>Bright, calm and genuinely welcoming. I come in to work for a few hours and always leave feeling a little lighter.</p>
+              </blockquote>
+              <figcaption>
+                <span class="testimonial-name">Sample Guest</span>
+                <span class="testimonial-meta">Remote worker · Sample review</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure class="testimonial">
+              <span class="testimonial-mark" aria-hidden="true">“</span>
+              <blockquote>
+                <p>We booked a table for a birthday brunch and the team made it feel special without any fuss. The French toast is a must.</p>
+              </blockquote>
+              <figcaption>
+                <span class="testimonial-name">Sample Guest</span>
+                <span class="testimonial-meta">Brunch lover · Sample review</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         7. Opening hours & location — PLACEHOLDER DETAILS
+         ============================================================ -->
+    <section class="visit section" id="visit" aria-labelledby="visit-title">
+      <div class="container visit-grid">
+
+        <div class="visit-card">
+          <p class="eyebrow">Visit us</p>
+          <h2 id="visit-title" class="section-title">Come in, <em>slow down.</em></h2>
+          <p class="visit-notice"><span class="badge">Placeholder details</span> Final address, hours and contact details to be confirmed.</p>
+
+          <div class="visit-details">
+            <div>
+              <h3 class="visit-heading">Opening hours</h3>
+              <dl class="hours-list">
+                <div><dt>Monday – Friday</dt><dd>7:30 – 18:00</dd></div>
+                <div><dt>Saturday</dt><dd>8:00 – 19:00</dd></div>
+                <div><dt>Sunday</dt><dd>9:00 – 17:00</dd></div>
+                <div><dt>Bank holidays</dt><dd>9:00 – 15:00</dd></div>
+              </dl>
+            </div>
+
+            <div>
+              <h3 class="visit-heading">Find us</h3>
+              <address class="visit-address">
+                00 Placeholder Street<br>
+                Your City, AB1 2CD
+              </address>
+              <ul class="visit-contact">
+                <li><a href="tel:+000000000000">+00&nbsp;000&nbsp;000&nbsp;0000</a></li>
+                <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="visit-actions">
+            <a href="pages/reservation.html" class="btn btn-primary">Reserve a Table</a>
+            <a href="pages/contact.html" class="btn btn-outline">Get in Touch</a>
+          </div>
+        </div>
+
+        <div class="visit-map" role="img" aria-label="Map placeholder. An interactive map will be added once the café’s address is confirmed.">
+          <svg class="visit-map-art" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+            <rect width="400" height="400" fill="#E6DECF"/>
+            <path d="M-20 120 C 80 100, 160 160, 420 110" stroke="#F6F2E9" stroke-width="18" fill="none"/>
+            <path d="M-20 290 C 120 270, 260 320, 420 280" stroke="#F6F2E9" stroke-width="12" fill="none"/>
+            <path d="M140 -20 C 150 120, 120 260, 170 420" stroke="#F6F2E9" stroke-width="14" fill="none"/>
+            <path d="M300 -20 C 280 140, 320 260, 290 420" stroke="#F6F2E9" stroke-width="10" fill="none"/>
+            <rect x="185" y="150" width="80" height="90" rx="6" fill="#D9CBB5"/>
+            <rect x="20" y="160" width="95" height="85" rx="6" fill="#D9CBB5" opacity="0.7"/>
+            <rect x="320" y="150" width="70" height="100" rx="6" fill="#C5CBB3"/>
+            <rect x="30" y="20" width="80" height="70" rx="6" fill="#C5CBB3"/>
+          </svg>
+          <div class="visit-map-pin" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          </div>
+          <p class="visit-map-label" aria-hidden="true">Map coming soon</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: components/partials/footer.html -->
+  <div id="footer-container"></div>
+
+</body>
+</html>

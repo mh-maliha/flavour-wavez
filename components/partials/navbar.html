@@ -1,0 +1,48 @@
+<!--
+  Site navigation partial.
+  Paths are written relative to the SITE ROOT (no leading slash);
+  js/utils/helpers.js → loadPartial() resolves them for the current page.
+-->
+<div class="announcement-bar">
+  <p>
+    Fresh pastries baked every morning<span class="announcement-sep" aria-hidden="true">·</span><a href="pages/reservation.html">Reserve your table <span aria-hidden="true">→</span></a>
+  </p>
+</div>
+
+<header class="site-header">
+  <div class="container navbar">
+
+    <a href="index.html" class="brand" aria-label="Flavour Wavez, home">Flavour<em>Wavez</em></a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul class="nav-links" id="primaryMenu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="pages/menu.html">Menu</a></li>
+        <li><a href="pages/about.html">Our Story</a></li>
+        <li><a href="pages/gallery.html">Gallery</a></li>
+        <li><a href="pages/contact.html">Contact</a></li>
+        <li class="nav-cta-mobile">
+          <a href="pages/reservation.html" class="btn btn-primary">Reserve a Table</a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="pages/reservation.html" class="btn btn-primary btn-sm nav-cta">Reserve a Table</a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-controls="primaryMenu"
+        aria-expanded="false"
+      >
+        <span class="visually-hidden" data-nav-toggle-label>Open menu</span>
+        <span class="nav-toggle-bar nav-toggle-bar--top" aria-hidden="true"></span>
+        <span class="nav-toggle-bar nav-toggle-bar--mid" aria-hidden="true"></span>
+        <span class="nav-toggle-bar nav-toggle-bar--bottom" aria-hidden="true"></span>
+      </button>
+    </div>
+
+  </div>
+</header>
