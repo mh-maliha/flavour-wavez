@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact | Flavour Wavez</title>
+  <meta name="description" content="Get in touch with Flavour Wavez: address, phone, email, opening hours and a contact form.">
+  <meta name="theme-color" content="#F6F2E9">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Contact | Flavour Wavez">
+  <meta property="og:description" content="We'd love to hear from you.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1200&h=630&q=75">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/contact.css">
+
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/contact.js"></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Announcement bar + navigation: components/partials/navbar.html -->
+  <div id="navbar-container"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================================================
+         Hero
+         ============================================================ -->
+    <section class="contact-hero" aria-labelledby="contact-title">
+      <div class="container contact-hero-grid">
+        <div class="contact-hero-content">
+          <p class="eyebrow">Get in touch</p>
+          <h1 id="contact-title" class="contact-hero-title">We’d love to <em>hear from you.</em></h1>
+          <p class="contact-hero-lead">
+            A question about the menu, an idea for an event, or just a kind word?
+            Drop us a line, give us a call or pop in. There’s always a seat for you.
+          </p>
+          <div class="contact-hero-actions">
+            <a href="#message" class="btn btn-primary">Send a message</a>
+            <a href="#location" class="btn btn-outline">Find us</a>
+          </div>
+        </div>
+        <div class="contact-hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1000&h=750&q=75"
+            srcset="
+              https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=600&h=450&q=75 600w,
+              https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1000&h=750&q=75 1000w,
+              https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&w=1400&h=1050&q=75 1400w"
+            sizes="(max-width: 860px) 90vw, 45vw"
+            width="1000"
+            height="750"
+            fetchpriority="high"
+            alt="A round wooden café table set with glasses of water, a small vase of red and white carnations and a menu, in a softly lit café."
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Contact details & opening hours
+         ============================================================ -->
+    <section class="contact-details" aria-labelledby="details-title">
+      <div class="container">
+        <div class="contact-details-header">
+          <h2 id="details-title" class="section-title">Find us, call us, <em>write to us.</em></h2>
+          <p class="contact-placeholder-note" data-cafe-placeholder>
+            <span class="badge">Placeholder details</span>
+            Address, phone, email and hours below are samples until the café confirms them.
+          </p>
+        </div>
+
+        <div class="contact-details-grid">
+          <ul class="contact-cards" role="list">
+            <li class="contact-card">
+              <span class="contact-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+              </span>
+              <div>
+                <h3 class="contact-card-title">Visit us</h3>
+                <address class="contact-card-value" data-cafe="address">00 Placeholder Street<br>Your City, AB1 2CD</address>
+                <a href="#location" class="contact-card-link">See location <span aria-hidden="true">→</span></a>
+              </div>
+            </li>
+            <li class="contact-card">
+              <span class="contact-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+              </span>
+              <div>
+                <h3 class="contact-card-title">Call us</h3>
+                <a class="contact-card-value contact-card-value--link" href="tel:+000000000000" data-cafe="phone">+00&nbsp;000&nbsp;000&nbsp;0000</a>
+                <p class="contact-card-hint">During opening hours</p>
+              </div>
+            </li>
+            <li class="contact-card">
+              <span class="contact-card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </span>
+              <div>
+                <h3 class="contact-card-title">Email us</h3>
+                <a class="contact-card-value contact-card-value--link" href="mailto:hello@example.com" data-cafe="email">hello@example.com</a>
+                <p class="contact-card-hint">Or use the form below</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="hours-card" id="hours">
+            <h3 class="hours-card-title">Opening hours</h3>
+            <dl class="hours-list" data-opening-hours="daily" data-highlight-today>
+              <!-- Rendered from js/data/cafe-info.js -->
+              <div><dt>Monday – Friday</dt><dd>7:30 – 18:00</dd></div>
+              <div><dt>Saturday</dt><dd>8:00 – 19:00</dd></div>
+              <div><dt>Sunday</dt><dd>9:00 – 17:00</dd></div>
+            </dl>
+            <p class="hours-card-note">Hours may change on public holidays.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Contact form (demonstration)
+         ============================================================ -->
+    <section class="contact-message" id="message" aria-labelledby="message-title">
+      <div class="container contact-message-grid">
+
+        <div class="contact-form-card">
+          <div data-form-view>
+            <h2 id="message-title" class="contact-card-heading">Send us a message</h2>
+            <p class="contact-demo-notice">
+              <span class="badge">Demonstration</span>
+              Our inbox isn’t connected yet. Submitting prepares your message so you can review it; nothing is sent.
+            </p>
+            <p class="contact-required-note">Fields marked <span class="form-required" aria-hidden="true">*</span><span class="visually-hidden">with an asterisk</span> are required.</p>
+
+            <div class="form-error-summary" tabindex="-1" role="alert" aria-labelledby="contact-error-title" data-error-summary hidden>
+              <h3 id="contact-error-title" data-error-summary-title>Please check the highlighted fields</h3>
+              <ul data-error-summary-list></ul>
+            </div>
+
+            <form class="contact-form" novalidate data-contact-form aria-labelledby="message-title">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="contact-name">Full name<span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="form-control" type="text" id="contact-name" name="name" autocomplete="name" maxlength="80" placeholder="Your full name" required aria-describedby="contact-name-error">
+                  <p class="form-error" id="contact-name-error" data-error-for="name" hidden></p>
+                </div>
+
+                <div class="form-field">
+                  <label class="form-label" for="contact-email">Email address<span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="form-control" type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="name@example.com" required aria-describedby="contact-email-hint contact-email-error">
+                  <p class="form-hint" id="contact-email-hint">So we can reply to you.</p>
+                  <p class="form-error" id="contact-email-error" data-error-for="email" hidden></p>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="contact-subject">Subject<span class="form-required" aria-hidden="true">*</span></label>
+                  <input class="form-control" type="text" id="contact-subject" name="subject" autocomplete="off" maxlength="120" list="subject-suggestions" placeholder="e.g. Hosting a small event" required aria-describedby="contact-subject-hint contact-subject-error">
+                  <datalist id="subject-suggestions">
+                    <option value="General question"></option>
+                    <option value="Feedback"></option>
+                    <option value="Events and private bookings"></option>
+                    <option value="Allergies and dietary needs"></option>
+                  </datalist>
+                  <p class="form-hint" id="contact-subject-hint">A few words about what your message is about.</p>
+                  <p class="form-error" id="contact-subject-error" data-error-for="subject" hidden></p>
+                </div>
+
+                <div class="form-field form-field--full">
+                  <label class="form-label" for="contact-message">Message<span class="form-required" aria-hidden="true">*</span></label>
+                  <textarea class="form-control" id="contact-message" name="message" rows="6" maxlength="1000" placeholder="Tell us what’s on your mind…" required aria-describedby="contact-message-hint contact-message-error"></textarea>
+                  <div class="contact-count-row">
+                    <p class="form-hint" id="contact-message-hint">At least 10 characters, up to 1,000.</p>
+                    <span class="contact-count" aria-hidden="true" data-message-count>0 / 1000</span>
+                  </div>
+                  <p class="form-error" id="contact-message-error" data-error-for="message" hidden></p>
+                </div>
+              </div>
+
+              <div class="contact-submit">
+                <button type="submit" class="btn btn-primary contact-submit-btn" data-submit disabled>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span data-submit-label>Send Message</span>
+                </button>
+              </div>
+
+              <p class="visually-hidden" role="status" aria-live="polite" data-form-status></p>
+              <p class="form-error contact-form-failure" role="alert" data-form-failure hidden></p>
+            </form>
+
+            <noscript>
+              <p class="contact-noscript">The contact form needs JavaScript. You can still reach us by phone or email using the details on this page.</p>
+            </noscript>
+          </div>
+
+          <!-- Success view (demonstration) -->
+          <div class="contact-success" tabindex="-1" aria-labelledby="contact-success-title" aria-describedby="contact-success-message" data-success-view hidden>
+            <span class="contact-success-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            </span>
+            <p class="eyebrow"><span class="badge">Demonstration</span></p>
+            <h2 id="contact-success-title" class="contact-card-heading">Message prepared</h2>
+            <p class="contact-success-message" id="contact-success-message">Your message has been prepared. This is a demonstration; no message has been sent.</p>
+
+            <h3 class="contact-summary-title">Your message</h3>
+            <dl class="contact-summary" data-summary></dl>
+
+            <p class="contact-success-next">
+              To reach the café today, please call or email using the details on this page.
+            </p>
+
+            <div class="contact-success-actions">
+              <button type="button" class="btn btn-primary" data-action="edit">Edit message</button>
+              <button type="button" class="btn btn-outline" data-action="new">Write a new message</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="contact-aside" aria-labelledby="contact-aside-title">
+          <h2 id="contact-aside-title" class="contact-aside-title">Before you write</h2>
+          <ul class="contact-tips" role="list">
+            <li>
+              <h3>Booking a table?</h3>
+              <p>Use our reservation request form so we have all the details in one place.</p>
+              <a href="reservation.html" class="text-link">Reserve a table <span aria-hidden="true">→</span></a>
+            </li>
+            <li>
+              <h3>Something urgent?</h3>
+              <p>For same-day questions or changes, calling the café is the quickest way to reach us.</p>
+            </li>
+            <li>
+              <h3>Allergies and dietary needs</h3>
+              <p>Let us know before your visit and speak to our team when you order.</p>
+            </li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Location (map integration placeholder)
+         ============================================================ -->
+    <section class="contact-location" id="location" aria-labelledby="location-title">
+      <div class="container contact-location-grid">
+        <div class="contact-location-content">
+          <p class="eyebrow">Location</p>
+          <h2 id="location-title" class="section-title">Come and <em>find us.</em></h2>
+          <address class="contact-location-address" data-cafe="address">00 Placeholder Street<br>Your City, AB1 2CD</address>
+          <p class="contact-location-note" data-cafe-placeholder>
+            <span class="badge">Placeholder address</span>
+            The map and directions will be added once the café’s address is confirmed.
+          </p>
+          <div class="contact-location-actions">
+            <!-- Becomes a live link when CAFE_INFO.directionsUrl is set (js/data/cafe-info.js). -->
+            <button type="button" class="btn btn-outline" disabled aria-describedby="directions-note" data-directions>Get directions</button>
+            <p class="form-hint" id="directions-note" data-directions-note>Directions link coming soon.</p>
+          </div>
+        </div>
+
+        <div class="map-frame" data-map>
+          <!-- Placeholder; replaced by an <iframe> when CAFE_INFO.mapEmbedUrl is set. -->
+          <div class="map-placeholder" role="img" aria-label="Map placeholder. An interactive map will appear here once the café’s address is confirmed.">
+            <span class="map-placeholder-pin" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            </span>
+            <p class="map-placeholder-label" aria-hidden="true">Map coming soon</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Closing CTA
+         ============================================================ -->
+    <section class="contact-cta" aria-labelledby="contact-cta-title">
+      <div class="container">
+        <div class="contact-cta-card">
+          <div>
+            <h2 id="contact-cta-title" class="contact-cta-title">Hungry for more? <em>Come on in.</em></h2>
+            <p>Browse what’s on the menu, or save yourself a table for your next visit.</p>
+          </div>
+          <div class="contact-cta-actions">
+            <a href="menu.html" class="btn btn-primary">Explore Our Menu</a>
+            <a href="reservation.html" class="btn btn-outline">Reserve a Table</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: components/partials/footer.html -->
+  <div id="footer-container"></div>
+
+</body>
+</html>

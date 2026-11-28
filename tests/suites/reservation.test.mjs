@@ -82,7 +82,7 @@ export default async function run({ check, openPage, url, shot, baseUrl, subfold
         submitText: document.querySelector("[data-submit]").textContent.replace(/\s+/g, " ").trim(),
         submitEnabled: !document.querySelector("[data-submit]").disabled,
         demoNotice: !!document.querySelector(".res-demo-notice .badge"),
-        hoursRows: document.querySelectorAll("[data-hours] > div").length,
+        hoursRows: [...document.querySelectorAll(".res-hours > div")].map((r) => r.querySelector("dd").textContent),
         dateMin: form.elements.date.min,
         guestsMax: form.elements.guests.max,
         footer: !!document.querySelector(".site-footer"),
@@ -99,7 +99,9 @@ export default async function run({ check, openPage, url, shot, baseUrl, subfold
     check("heading levels never skip", !s.skipped);
     check("submit button text and enabled by JS", s.submitText === "Submit Reservation Request" && s.submitEnabled, s.submitText);
     check("demonstration clearly labelled before submitting", s.demoNotice);
-    check("opening hours rendered from settings (7 days)", s.hoursRows === 7);
+    const fmt = (t) => t.replace(/^0/, "");
+    const expectedHours = [1, 2, 3, 4, 5, 6, 0].map((d) => (S.openingHours[d] ? `${fmt(S.openingHours[d].open)} – ${fmt(S.openingHours[d].close)}` : "Closed"));
+    check("opening hours rendered from cafe-info (Mon–Sun)", JSON.stringify(s.hoursRows) === JSON.stringify(expectedHours), s.hoursRows.join(", "));
     check("date min is today; guest max from settings", s.dateMin === (await isoInDays(page, 0)) && s.guestsMax === String(S.maxGuests), `${s.dateMin}, max ${s.guestsMax}`);
 
     const contrast = await page.evaluate(() => {

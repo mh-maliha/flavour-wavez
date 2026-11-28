@@ -13,6 +13,11 @@ import { isBlank, isValidEmail, isValidPhone, isWholeNumber, countDigits } from 
 import {
   startOfDay, addDays, toISODate, parseISODate, timeToMinutes, formatMinutes, formatLongDate, weekdayName,
 } from "../utils/date-utils.js";
+import {
+  renderFieldErrors, showErrorSummary as showSummary, hideErrorSummary as hideSummary,
+  bindErrorSummaryLinks, setSubmitBusy, renderDefinitionList,
+} from "../utils/form-ui.js";
+import { fillCafeDetails } from "../components/cafe-details.js";
 
 const form = document.querySelector("[data-reservation-form]");
 
@@ -20,9 +25,11 @@ const dom = form && {
   formView: document.querySelector("[data-form-view]"),
   successView: document.querySelector("[data-success-view]"),
   summary: document.querySelector("[data-summary]"),
-  errorSummary: document.querySelector("[data-error-summary]"),
-  errorSummaryTitle: document.querySelector("[data-error-summary-title]"),
-  errorSummaryList: document.querySelector("[data-error-summary-list]"),
+  errorSummary: {
+    root: document.querySelector("[data-error-summary]"),
+    title: document.querySelector("[data-error-summary-title]"),
+    list: document.querySelector("[data-error-summary-list]"),
+  },
   submit: form.querySelector("[data-submit]"),
   submitLabel: form.querySelector("[data-submit-label]"),
   status: form.querySelector("[data-form-status]"),
@@ -31,7 +38,7 @@ const dom = form && {
   timeHint: form.querySelector("[data-time-hint]"),
   guestsHint: form.querySelector("[data-guests-hint]"),
   notesCount: form.querySelector("[data-notes-count]"),
-  hours: document.querySelector("[data-hours]"),
+  aside: document.querySelector(".res-aside"),
   largeGroupNote: document.querySelector("[data-large-group-note]"),
 };
 
@@ -170,53 +177,18 @@ function validate(fields = FIELDS) {
   return { values, errors };
 }
 
-/* --- Error rendering ------------------------------------------------------ */
-
-function controlsFor(field) {
-  return [...form.elements].filter((el) => el.name === field);
-}
-
-function setFieldError(field, message) {
-  const errorEl = form.querySelector(`[data-error-for="${field}"]`);
-  errorEl.textContent = message;
-  errorEl.hidden = !message;
-
-  if (field === "seating") {
-    form.querySelector('[data-choice-group="seating"]').setAttribute("aria-invalid", String(Boolean(message)));
-    return;
-  }
-  controlsFor(field).forEach((control) => {
-    if (message) control.setAttribute("aria-invalid", "true");
-    else control.removeAttribute("aria-invalid");
-  });
-}
+/* --- Error rendering (shared helpers in js/utils/form-ui.js) ------------- */
 
 function renderErrors(errors, fields = FIELDS) {
-  fields.forEach((field) => setFieldError(field, errors[field] ?? ""));
+  renderFieldErrors(form, fields, errors);
 }
 
 function showErrorSummary(errors) {
-  const failing = FIELDS.filter((field) => errors[field]);
-  dom.errorSummaryTitle.textContent =
-    failing.length === 1 ? "Please check 1 field before sending" : `Please check ${failing.length} fields before sending`;
-  dom.errorSummaryList.replaceChildren(
-    ...failing.map((field) => {
-      const li = document.createElement("li");
-      const link = document.createElement("a");
-      link.href = `#${controlsFor(field)[0].id || `res-${field}`}`;
-      link.dataset.field = field;
-      link.textContent = errors[field];
-      li.append(link);
-      return li;
-    })
-  );
-  dom.errorSummary.hidden = false;
-  dom.errorSummary.focus();
+  showSummary(dom.errorSummary, form, FIELDS, errors);
 }
 
 function hideErrorSummary() {
-  dom.errorSummary.hidden = true;
-  dom.errorSummaryList.replaceChildren();
+  hideSummary(dom.errorSummary);
 }
 
 /** Re-validate a field (and dependants) while the visitor corrects it. */
@@ -226,7 +198,7 @@ function revalidate(field) {
   renderErrors(errors, fields);
 
   // Keep the summary in sync: drop it once everything is fixed.
-  if (!dom.errorSummary.hidden) {
+  if (!dom.errorSummary.root.hidden) {
     const { errors: all } = validate();
     if (Object.keys(all).length === 0) hideErrorSummary();
   }
@@ -257,24 +229,6 @@ function updateNotesCount() {
   dom.notesCount.textContent = `${form.elements.notes.value.length} / ${SETTINGS.notesMaxLength}`;
 }
 
-function renderHours() {
-  const order = [1, 2, 3, 4, 5, 6, 0]; // Monday first
-  const reference = startOfDay();
-  dom.hours.replaceChildren(
-    ...order.map((weekday) => {
-      const hours = SETTINGS.openingHours[weekday];
-      const date = addDays(reference, (weekday - reference.getDay() + 7) % 7);
-      const row = document.createElement("div");
-      const dt = document.createElement("dt");
-      const dd = document.createElement("dd");
-      dt.textContent = weekdayName(date);
-      dd.textContent = hours ? `${formatMinutes(timeToMinutes(hours.open))} – ${formatMinutes(timeToMinutes(hours.close))}` : "Closed";
-      row.append(dt, dd);
-      return row;
-    })
-  );
-}
-
 /** Apply configurable limits to the inputs and hint text. */
 function applySettings() {
   const today = startOfDay();
@@ -290,7 +244,7 @@ function applySettings() {
   dom.largeGroupNote.textContent = `For more than ${SETTINGS.maxGuests} guests, please get in touch so we can plan together.`;
   form.querySelector("#res-notes-hint").textContent =
     `Up to ${SETTINGS.notesMaxLength} characters. We’ll do our best, but requests can’t be guaranteed.`;
-  renderHours();
+  fillCafeDetails(dom.aside); // contact links + opening hours from js/data/cafe-info.js
   updateNotesCount();
 }
 
@@ -298,11 +252,11 @@ function applySettings() {
 
 function setBusy(busy) {
   state.submitting = busy;
-  // aria-disabled (not disabled) keeps the button focusable while we work.
-  dom.submit.setAttribute("aria-disabled", String(busy));
-  dom.submit.toggleAttribute("aria-busy", busy);
-  dom.submitLabel.textContent = busy ? "Preparing your request…" : "Submit Reservation Request";
-  dom.status.textContent = busy ? "Preparing your reservation request…" : "";
+  setSubmitBusy({ button: dom.submit, label: dom.submitLabel, status: dom.status }, busy, {
+    idle: "Submit Reservation Request",
+    busy: "Preparing your request…",
+    status: "Preparing your reservation request…",
+  });
 }
 
 function toRequest(values) {
@@ -325,17 +279,7 @@ function renderSummary(request) {
     [LABELS.phone, request.phone],
     [LABELS.notes, request.notes || "None"],
   ];
-  dom.summary.replaceChildren(
-    ...rows.map(([label, value]) => {
-      const row = document.createElement("div");
-      const dt = document.createElement("dt");
-      const dd = document.createElement("dd");
-      dt.textContent = label;
-      dd.textContent = value; // textContent: visitor input is never parsed as HTML
-      row.append(dt, dd);
-      return row;
-    })
-  );
+  renderDefinitionList(dom.summary, rows);
 }
 
 function showSuccess(request) {
@@ -427,15 +371,7 @@ function bindEvents() {
     }
   });
 
-  // Error summary links move focus to the field, not just scroll.
-  dom.errorSummary.addEventListener("click", (event) => {
-    const link = event.target.closest("a[data-field]");
-    if (!link) return;
-    event.preventDefault();
-    const control = form.querySelector(`[name="${link.dataset.field}"]:checked`) ?? controlsFor(link.dataset.field)[0];
-    control.focus({ preventScroll: true });
-    control.scrollIntoView({ block: "center" });
-  });
+  bindErrorSummaryLinks(dom.errorSummary, form);
 
   dom.successView.addEventListener("click", (event) => {
     const action = event.target.closest("[data-action]")?.dataset.action;
