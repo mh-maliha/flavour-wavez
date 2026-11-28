@@ -1,0 +1,436 @@
+/* ==========================================================================
+   About / Our Story page
+   Relies on global.css (.section, .eyebrow, .section-title, .section-lead,
+   .section--dark, .btn) and components.css (.badge).
+   1. Hero
+   2. Story
+   3. Philosophy
+   4. What makes us special
+   5. Experience
+   6. Closing CTA
+   ========================================================================== */
+
+/* 1. Hero ----------------------------------------------------------------- */
+
+.about-hero {
+  padding-block: clamp(3.5rem, 7vw, 6rem) clamp(1rem, 3vw, 2rem);
+}
+
+.about-hero-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--space-6) clamp(var(--space-7), 6vw, 6rem);
+  margin-bottom: clamp(var(--space-7), 5vw, var(--space-8));
+}
+
+.about-hero-title {
+  font-size: var(--text-display);
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+}
+
+.about-hero-title em {
+  color: var(--color-olive);
+  font-style: italic;
+}
+
+.about-hero-lead {
+  max-width: 30rem;
+  padding-bottom: var(--space-3);
+  font-size: var(--text-md);
+}
+
+.about-hero-media {
+  position: relative;
+}
+
+.about-hero-media img {
+  width: 100%;
+  aspect-ratio: 35 / 16;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--color-cream-deep);
+}
+
+.about-hero-caption {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-cream);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-charcoal);
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-style: italic;
+}
+
+/* 2. Story ---------------------------------------------------------------- */
+
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: clamp(var(--space-7), 8vw, 7rem);
+}
+
+.story-media {
+  position: relative;
+  padding: 0 var(--space-6) var(--space-6) 0;
+}
+
+/* Offset beige frame behind the portrait */
+.story-media::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-6) 0 0 var(--space-6);
+  border: 1px solid var(--color-beige);
+  border-radius: var(--radius-lg);
+}
+
+.story-media img {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: var(--color-cream-deep);
+}
+
+.story-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-6);
+  font-size: var(--text-xs);
+}
+
+.story-content > p:not(.eyebrow):not(.story-notice) {
+  margin-bottom: var(--space-5);
+}
+
+.story-quote {
+  margin-top: var(--space-6);
+  padding-left: var(--space-5);
+  border-left: 2px solid var(--color-olive);
+}
+
+.story-quote p {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--color-charcoal);
+}
+
+/* 3. Philosophy ----------------------------------------------------------- */
+
+.philosophy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: clamp(var(--space-7), 7vw, 6rem);
+}
+
+.philosophy-media {
+  max-width: 22rem;
+  margin-top: var(--space-7);
+}
+
+.philosophy-media img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50% 50% var(--radius-lg) var(--radius-lg);
+}
+
+.principles {
+  border-top: 1px solid var(--color-border-dark);
+}
+
+.principle {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.principle-number {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-style: italic;
+  line-height: 1.1;
+  color: var(--color-beige);
+}
+
+.principle h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-xl);
+}
+
+/* 4. What makes us special ----------------------------------------------- */
+
+.special {
+  background: var(--color-white);
+}
+
+.special-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.special-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition);
+}
+
+.special-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Offset every other card for an editorial rhythm on wide screens */
+@media (min-width: 1101px) {
+  .special-card:nth-child(even) {
+    margin-top: var(--space-7);
+  }
+}
+
+.special-card--light {
+  background: var(--color-cream);
+}
+
+.special-card--olive {
+  background: var(--color-olive);
+  --focus-ring: 2px solid var(--color-white);
+}
+
+.special-card--tint {
+  background: var(--color-olive-tint);
+}
+
+.special-card--deep {
+  background: var(--color-cream-deep);
+  border: 1px solid var(--color-beige);
+}
+
+.special-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-7);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--color-olive-dark);
+}
+
+.special-card h3 {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+}
+
+.special-card p {
+  font-size: var(--text-sm);
+}
+
+.special-card--olive h3,
+.special-card--olive p {
+  color: var(--color-white);
+}
+
+.special-card--olive .special-icon {
+  background: rgba(255, 255, 255, 0.16);
+  color: var(--color-white);
+}
+
+/* 5. Experience ----------------------------------------------------------- */
+
+.about-experience {
+  background: var(--color-cream);
+}
+
+.about-experience-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(var(--space-7), 7vw, 6rem);
+}
+
+.experience-points {
+  display: grid;
+  gap: var(--space-5);
+  margin-block: var(--space-6) var(--space-7);
+}
+
+.experience-points li {
+  position: relative;
+  padding-left: var(--space-6);
+}
+
+.experience-points li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-olive);
+  border-radius: 50%;
+}
+
+.experience-points h3 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-lg);
+}
+
+.experience-points p {
+  font-size: var(--text-sm);
+}
+
+/* Overlapping two-image composition */
+.about-experience-media {
+  position: relative;
+  padding-bottom: clamp(var(--space-7), 8vw, var(--space-9));
+}
+
+.about-experience-img {
+  object-fit: cover;
+  background: var(--color-cream-deep);
+}
+
+.about-experience-img--wide {
+  width: 88%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+}
+
+.about-experience-img--tall {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  aspect-ratio: 10 / 13;
+  border: 6px solid var(--color-cream);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lift);
+}
+
+/* 6. Closing CTA ---------------------------------------------------------- */
+
+.about-cta {
+  background: var(--color-white);
+}
+
+.about-cta-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  overflow: hidden;
+  background: var(--color-cream-deep);
+  border-radius: var(--radius-lg);
+}
+
+.about-cta-media {
+  position: relative;
+  min-height: 320px;
+  background: var(--color-cream);
+}
+
+.about-cta-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-cta-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(var(--space-6), 6vw, var(--space-9)) clamp(var(--space-6), 5vw, var(--space-8));
+}
+
+.about-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Responsive -------------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .special-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .about-hero-intro,
+  .philosophy-grid,
+  .about-experience-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-hero-media img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .philosophy-media {
+    max-width: 18rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .story-grid,
+  .about-cta-card {
+    grid-template-columns: 1fr;
+  }
+
+  .story-media {
+    max-width: 26rem;
+  }
+
+  .about-cta-media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 560px) {
+  .special-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .special-icon {
+    margin-bottom: var(--space-5);
+  }
+
+  .about-hero-caption {
+    right: var(--space-3);
+    bottom: var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .principle {
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .principle-number {
+    font-size: var(--text-xl);
+  }
+
+  .about-cta-actions .btn {
+    flex: 1 1 100%;
+  }
+}
