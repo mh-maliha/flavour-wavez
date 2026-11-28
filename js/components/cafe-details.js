@@ -9,6 +9,7 @@
  *   data-opening-hours          → <dl> filled with hours
  *        ="grouped"             → consecutive days with equal hours merged ("Mon – Fri")
  *        ="daily"               → one row per day (Monday first)
+ *   data-day-format="long"      → (with grouped) "Monday – Friday" instead of "Mon – Fri"
  *   data-highlight-today        → (with daily) marks today's row
  */
 import { CAFE_INFO } from "../data/cafe-info.js";
@@ -35,8 +36,12 @@ export function dailyOpeningHours(hours = CAFE_INFO.openingHours) {
   return WEEK.map((weekday) => ({ weekday, label: weekdayName(dateForWeekday(weekday)), value: hoursLabel(hours[weekday]) }));
 }
 
-/** Consecutive days with identical hours merged: [{ label: "Mon – Fri", value }]. */
-export function groupedOpeningHours(hours = CAFE_INFO.openingHours) {
+/**
+ * Consecutive days with identical hours merged: [{ label: "Mon – Fri", value }].
+ * Pass { longDays: true } for "Monday – Friday".
+ */
+export function groupedOpeningHours(hours = CAFE_INFO.openingHours, { longDays = false } = {}) {
+  const dayName = (weekday) => (longDays ? weekdayName(dateForWeekday(weekday)) : shortDay(weekday));
   const groups = [];
   WEEK.forEach((weekday) => {
     const value = hoursLabel(hours[weekday]);
@@ -45,7 +50,7 @@ export function groupedOpeningHours(hours = CAFE_INFO.openingHours) {
     else groups.push({ days: [weekday], value });
   });
   return groups.map(({ days, value }) => ({
-    label: days.length === 1 ? weekdayName(dateForWeekday(days[0])) : `${shortDay(days[0])} – ${shortDay(days[days.length - 1])}`,
+    label: days.length === 1 ? weekdayName(dateForWeekday(days[0])) : `${dayName(days[0])} – ${dayName(days[days.length - 1])}`,
     value,
   }));
 }
@@ -53,7 +58,7 @@ export function groupedOpeningHours(hours = CAFE_INFO.openingHours) {
 export function renderOpeningHours(dl) {
   const grouped = dl.dataset.openingHours === "grouped";
   const today = new Date().getDay();
-  const rows = grouped ? groupedOpeningHours() : dailyOpeningHours();
+  const rows = grouped ? groupedOpeningHours(undefined, { longDays: dl.dataset.dayFormat === "long" }) : dailyOpeningHours();
 
   dl.replaceChildren(
     ...rows.map((row) => {

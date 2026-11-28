@@ -427,6 +427,12 @@
   white-space: nowrap;
 }
 
+.visit-hours-note {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
 .visit-address {
   margin-bottom: var(--space-3);
   font-size: var(--text-sm);

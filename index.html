@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="css/home.css">
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/home.js"></script>
 </head>
 
 <body>
@@ -445,7 +446,7 @@
     </section>
 
     <!-- ============================================================
-         7. Opening hours & location — PLACEHOLDER DETAILS
+         7. Opening hours & location — details from js/data/cafe-info.js
          ============================================================ -->
     <section class="visit section" id="visit" aria-labelledby="visit-title">
       <div class="container visit-grid">
@@ -453,28 +454,25 @@
         <div class="visit-card">
           <p class="eyebrow">Visit us</p>
           <h2 id="visit-title" class="section-title">Come in, <em>slow down.</em></h2>
-          <p class="visit-notice"><span class="badge">Placeholder details</span> Final address, hours and contact details to be confirmed.</p>
+          <p class="visit-notice" data-cafe-placeholder><span class="badge">Placeholder details</span> Final address, hours and contact details to be confirmed.</p>
 
           <div class="visit-details">
             <div>
               <h3 class="visit-heading">Opening hours</h3>
-              <dl class="hours-list">
-                <div><dt>Monday – Friday</dt><dd>7:30 – 18:00</dd></div>
-                <div><dt>Saturday</dt><dd>8:00 – 19:00</dd></div>
-                <div><dt>Sunday</dt><dd>9:00 – 17:00</dd></div>
-                <div><dt>Bank holidays</dt><dd>9:00 – 15:00</dd></div>
+              <!-- Filled from js/data/cafe-info.js; the fallback row avoids duplicating the hours here. -->
+              <dl class="hours-list" data-opening-hours="grouped" data-day-format="long">
+                <div><dt>Opening hours</dt><dd><a href="pages/contact.html#hours">See Contact page</a></dd></div>
               </dl>
+              <p class="visit-hours-note">Hours may change on public holidays.</p>
             </div>
 
             <div>
               <h3 class="visit-heading">Find us</h3>
-              <address class="visit-address">
-                00 Placeholder Street<br>
-                Your City, AB1 2CD
-              </address>
+              <!-- Filled from js/data/cafe-info.js; fallbacks link to the Contact page instead of duplicating details. -->
+              <address class="visit-address" data-cafe="address">Address on our <a href="pages/contact.html#location">Contact page</a></address>
               <ul class="visit-contact">
-                <li><a href="tel:+000000000000">+00&nbsp;000&nbsp;000&nbsp;0000</a></li>
-                <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+                <li><a href="pages/contact.html" data-cafe="phone">Phone number on our Contact page</a></li>
+                <li><a href="pages/contact.html" data-cafe="email">Email address on our Contact page</a></li>
               </ul>
             </div>
           </div>
