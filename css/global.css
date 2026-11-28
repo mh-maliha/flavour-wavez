@@ -30,6 +30,11 @@ p {
   color: var(--color-white);
 }
 
+/* Skip-link target: focusable via script only, no visible ring needed */
+main:focus {
+  outline: none;
+}
+
 :focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);

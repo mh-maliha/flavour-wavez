@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Menu | Flavour Wavez</title>
+  <meta name="description" content="Explore the Flavour Wavez menu: specialty coffee, tea, fresh juices, sandwiches, snacks and desserts. Search and filter by category.">
+  <meta name="theme-color" content="#F6F2E9">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Menu | Flavour Wavez">
+  <meta property="og:description" content="Good things, made to be enjoyed. Coffee, tea, fresh juices, sandwiches, snacks and desserts.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1200&h=630&q=75">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/menu.css">
+
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/menu.js"></script>
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Announcement bar + navigation: components/partials/navbar.html -->
+  <div id="navbar-container"></div>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ============================================================
+         A. Menu hero
+         ============================================================ -->
+    <section class="menu-hero" aria-labelledby="menu-title">
+      <div class="container menu-hero-grid">
+
+        <div class="menu-hero-content">
+          <p class="eyebrow">Explore our menu</p>
+          <h1 id="menu-title" class="menu-hero-title">
+            Good things, made to be <em>enjoyed.</em>
+          </h1>
+          <p class="menu-hero-lead">
+            From slow-poured coffee to fresh-pressed juices and something
+            sweet to finish, there’s a little something here for every pause.
+          </p>
+          <ul class="menu-hero-meta">
+            <li>Prices in Bangladeshi Taka (৳)</li>
+            <li>Ask our team about allergens</li>
+          </ul>
+          <p class="menu-hero-notice">
+            <span class="badge">Sample menu</span>
+            Items and prices are demonstration content and will be replaced
+            with the café’s confirmed menu.
+          </p>
+        </div>
+
+        <div class="menu-hero-media">
+          <img
+            src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1000&h=750&q=75"
+            srcset="
+              https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=600&h=450&q=75 600w,
+              https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1000&h=750&q=75 1000w,
+              https://images.unsplash.com/photo-1497935586351-b67a49e012bf?auto=format&fit=crop&w=1400&h=1050&q=75 1400w"
+            sizes="(max-width: 860px) 90vw, 50vw"
+            width="1000"
+            height="750"
+            fetchpriority="high"
+            alt="A latte with heart-shaped latte art on a wooden board beside an espresso portafilter, ground coffee and coffee beans."
+          >
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         E. House signature (rendered from menu data)
+         ============================================================ -->
+    <section class="signature" aria-label="House signature" data-signature hidden>
+      <!-- Signature card rendered by js/pages/menu.js from the menu data -->
+    </section>
+
+    <!-- ============================================================
+         B–D. Search, filters and menu
+         ============================================================ -->
+    <section class="menu-browser" id="menu" aria-labelledby="browse-title">
+      <h2 id="browse-title" class="visually-hidden">Browse the menu</h2>
+
+      <div class="menu-toolbar" data-menu-toolbar>
+        <div class="container menu-toolbar-inner">
+
+          <div class="menu-search" role="search" data-menu-search>
+            <label class="visually-hidden" for="menuSearch">Search the menu</label>
+            <svg class="menu-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input
+              type="search"
+              id="menuSearch"
+              enterkeyhint="search"
+              class="menu-search-input"
+              placeholder="Search coffee, chai, cheesecake…"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="menuStatus"
+            >
+            <button type="button" class="menu-search-clear" data-search-clear hidden>
+              <span class="visually-hidden">Clear search</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+
+          <div class="menu-filters" role="group" aria-label="Filter by category" data-menu-filters>
+            <!-- Category buttons rendered by js/pages/menu.js -->
+          </div>
+
+        </div>
+      </div>
+
+      <div class="container menu-body">
+        <p class="menu-status" id="menuStatus" role="status" aria-live="polite" data-menu-status></p>
+
+        <div class="menu-results" data-menu-results></div>
+
+        <div class="menu-empty" data-menu-empty hidden>
+          <span class="menu-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M3 22h15"/></svg>
+          </span>
+          <h3 class="menu-empty-title" data-menu-empty-title>Nothing matches your search</h3>
+          <p class="menu-empty-text" data-menu-empty-text>Try a different word, or browse all categories.</p>
+          <div class="menu-empty-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-action="clear-search">Clear search</button>
+            <button type="button" class="btn btn-outline btn-sm" data-action="show-all" hidden>Search all categories</button>
+          </div>
+        </div>
+
+        <noscript>
+          <p class="menu-noscript">Our interactive menu needs JavaScript. Please enable it, or ask our team for a printed menu.</p>
+        </noscript>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer: components/partials/footer.html -->
+  <div id="footer-container"></div>
+
+</body>
+</html>

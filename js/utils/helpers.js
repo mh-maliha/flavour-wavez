@@ -22,6 +22,16 @@ function isRootRelative(value) {
   return Boolean(value) && !/^(?:[a-z][a-z\d+.-]*:|\/|#|\?)/i.test(value);
 }
 
+/** Escape a value for safe insertion into HTML text or attribute content. */
+export function escapeHTML(value) {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 /** Normalise a pathname so "/" and "/index.html" compare as equal. */
 export function normalisePath(pathname) {
   return pathname.replace(/\/index\.html$/, "/");
