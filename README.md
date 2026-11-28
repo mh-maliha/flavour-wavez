@@ -7,7 +7,7 @@ A modern, responsive café website designed to create a welcoming digital experi
 **Built with HTML5, CSS3, and Vanilla JavaScript.**
 
 <!-- Replace this URL with your verified deployed URL once GitHub Pages is live. -->
-**Live Demo:** Coming soon
+**Live Demo:** https://mh-maliha.github.io/flavour-wavez/
 
 ---
 
